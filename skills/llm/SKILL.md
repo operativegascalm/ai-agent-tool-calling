@@ -11,6 +11,16 @@ metadata:
 
 Production LLM engineering patterns covering golden evaluation datasets, exact schema conformance grading, grounded citation checks, latency percentile budgets, and fail-closed CI release gates.
 
+## Workspace & Compiler Baseline Check (Step 1)
+
+When this skill is active in an AI coding agent (`Cursor`, `Claude Code`, `Windsurf`, `OpenCode`, `Codex`, or `Cline`), run the bundled `check-llm.mjs --json` workspace diagnostic script from the project root as Step 1 before generating, refactoring, or reviewing code:
+
+```console
+node .agents/skills/llm/scripts/check-llm.mjs --json || node "$HOME/.agents/skills/llm/scripts/check-llm.mjs" --json || node "%USERPROFILE%/.agents/skills/llm/scripts/check-llm.mjs" --json || node .claude/skills/llm/scripts/check-llm.mjs --json || node .cursor/skills/llm/scripts/check-llm.mjs --json
+```
+
+*(Resolves both project-local installs at `.agents/skills/llm/scripts/check-llm.mjs`, `.claude/skills/llm/scripts/check-llm.mjs`, `.cursor/skills/llm/scripts/check-llm.mjs` and global `-g` installs at `~/.agents/skills/llm/`.)*
+
 ## When to Use
 
 Apply this skill when working on tasks involving:
@@ -19,16 +29,6 @@ Apply this skill when working on tasks involving:
 - Scoring structured LLM outputs for JSON schema validity, factual citation grounding, and abstention accuracy
 - Measuring p50/p95/p99 latency, tokens consumed, and failure taxonomy across candidate model snapshots
 - Enforcing deterministic preflight context-window budgets and pass-rate gates before promoting prompt changes
-
-## Workspace & Compiler Baseline Check (Step 1)
-
-When this skill is active in an AI coding agent (`Cursor`, `Claude Code`, `Windsurf`, `OpenCode`, `Codex`, or `Cline`), immediately run the bundled `check-llm.mjs --json` workspace diagnostic script from the project root as Step 1 before generating, refactoring, or reviewing code:
-
-```console
-node .agents/skills/llm/scripts/check-llm.mjs --json || node .claude/skills/llm/scripts/check-llm.mjs --json || node .cursor/skills/llm/scripts/check-llm.mjs --json
-```
-
-*(Automatically resolves whether the skill is installed at `.agents/skills/llm/scripts/check-llm.mjs`, `.claude/skills/llm/scripts/check-llm.mjs`, or `.cursor/skills/llm/scripts/check-llm.mjs`.)*
 
 ## Architecture & Implementation Rules
 

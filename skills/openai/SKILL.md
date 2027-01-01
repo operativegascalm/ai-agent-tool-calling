@@ -11,6 +11,16 @@ metadata:
 
 Production OpenAI API architecture using the official Responses API, strict JSON Schema / Zod Structured Outputs, refusal detection, data-minimization flags (`store: false`), and request-ID telemetry.
 
+## Workspace & Compiler Baseline Check (Step 1)
+
+When this skill is active in an AI coding agent (`Cursor`, `Claude Code`, `Windsurf`, `OpenCode`, `Codex`, or `Cline`), run the bundled `check-openai.mjs --json` workspace diagnostic script from the project root as Step 1 before generating, refactoring, or reviewing code:
+
+```console
+node .agents/skills/openai/scripts/check-openai.mjs --json || node "$HOME/.agents/skills/openai/scripts/check-openai.mjs" --json || node "%USERPROFILE%/.agents/skills/openai/scripts/check-openai.mjs" --json || node .claude/skills/openai/scripts/check-openai.mjs --json || node .cursor/skills/openai/scripts/check-openai.mjs --json
+```
+
+*(Resolves both project-local installs at `.agents/skills/openai/scripts/check-openai.mjs`, `.claude/skills/openai/scripts/check-openai.mjs`, `.cursor/skills/openai/scripts/check-openai.mjs` and global `-g` installs at `~/.agents/skills/openai/`.)*
+
 ## When to Use
 
 Apply this skill when working on tasks involving:
@@ -19,16 +29,6 @@ Apply this skill when working on tasks involving:
 - Enforcing zero-drift JSON extraction with `zodTextFormat` and `strict: true` Structured Outputs
 - Handling OpenAI model refusals, `incomplete_details` truncation, and `x-request-id` correlation cleanly
 - Configuring explicit `max_output_tokens`, `store: false` privacy defaults, and bounded retry/timeout budgets
-
-## Workspace & Compiler Baseline Check (Step 1)
-
-When this skill is active in an AI coding agent (`Cursor`, `Claude Code`, `Windsurf`, `OpenCode`, `Codex`, or `Cline`), immediately run the bundled `check-openai.mjs --json` workspace diagnostic script from the project root as Step 1 before generating, refactoring, or reviewing code:
-
-```console
-node .agents/skills/openai/scripts/check-openai.mjs --json || node .claude/skills/openai/scripts/check-openai.mjs --json || node .cursor/skills/openai/scripts/check-openai.mjs --json
-```
-
-*(Automatically resolves whether the skill is installed at `.agents/skills/openai/scripts/check-openai.mjs`, `.claude/skills/openai/scripts/check-openai.mjs`, or `.cursor/skills/openai/scripts/check-openai.mjs`.)*
 
 ## Architecture & Implementation Rules
 

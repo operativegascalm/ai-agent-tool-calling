@@ -11,6 +11,16 @@ metadata:
 
 Production Claude Python architecture covering extended thinking budget configuration, preserving signed thinking blocks across tool turns, bounded tool loops, and typed usage telemetry.
 
+## Workspace & Compiler Baseline Check (Step 1)
+
+When this skill is active in an AI coding agent (`Cursor`, `Claude Code`, `Windsurf`, `OpenCode`, `Codex`, or `Cline`), run the bundled `check-claude.mjs --json` workspace diagnostic script from the project root as Step 1 before generating, refactoring, or reviewing code:
+
+```console
+node .agents/skills/claude/scripts/check-claude.mjs --json || node "$HOME/.agents/skills/claude/scripts/check-claude.mjs" --json || node "%USERPROFILE%/.agents/skills/claude/scripts/check-claude.mjs" --json || node .claude/skills/claude/scripts/check-claude.mjs --json || node .cursor/skills/claude/scripts/check-claude.mjs --json
+```
+
+*(Resolves both project-local installs at `.agents/skills/claude/scripts/check-claude.mjs`, `.claude/skills/claude/scripts/check-claude.mjs`, `.cursor/skills/claude/scripts/check-claude.mjs` and global `-g` installs at `~/.agents/skills/claude/`.)*
+
 ## When to Use
 
 Apply this skill when working on tasks involving:
@@ -19,16 +29,6 @@ Apply this skill when working on tasks involving:
 - Preserving raw assistant `thinking` and `redacted_thinking` signature blocks across multi-turn tool calls
 - Building bounded, deterministic Claude tool-calling agents with strict JSON schema validation and step ceilings
 - Accounting for thinking, input, cache, and output tokens across long-running Claude Python workflows
-
-## Workspace & Compiler Baseline Check (Step 1)
-
-When this skill is active in an AI coding agent (`Cursor`, `Claude Code`, `Windsurf`, `OpenCode`, `Codex`, or `Cline`), immediately run the bundled `check-claude.mjs --json` workspace diagnostic script from the project root as Step 1 before generating, refactoring, or reviewing code:
-
-```console
-node .agents/skills/claude/scripts/check-claude.mjs --json || node .claude/skills/claude/scripts/check-claude.mjs --json || node .cursor/skills/claude/scripts/check-claude.mjs --json
-```
-
-*(Automatically resolves whether the skill is installed at `.agents/skills/claude/scripts/check-claude.mjs`, `.claude/skills/claude/scripts/check-claude.mjs`, or `.cursor/skills/claude/scripts/check-claude.mjs`.)*
 
 ## Architecture & Implementation Rules
 

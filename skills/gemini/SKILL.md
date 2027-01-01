@@ -11,6 +11,16 @@ metadata:
 
 Production Google Gemini API architecture using the unified `@google/genai` SDK, strict JSON `responseSchema` enforcement, explicit context caching, tokens budgeting, and bounded tool loops.
 
+## Workspace & Compiler Baseline Check (Step 1)
+
+When this skill is active in an AI coding agent (`Cursor`, `Claude Code`, `Windsurf`, `OpenCode`, `Codex`, or `Cline`), run the bundled `check-gemini.mjs --json` workspace diagnostic script from the project root as Step 1 before generating, refactoring, or reviewing code:
+
+```console
+node .agents/skills/gemini/scripts/check-gemini.mjs --json || node "$HOME/.agents/skills/gemini/scripts/check-gemini.mjs" --json || node "%USERPROFILE%/.agents/skills/gemini/scripts/check-gemini.mjs" --json || node .claude/skills/gemini/scripts/check-gemini.mjs --json || node .cursor/skills/gemini/scripts/check-gemini.mjs --json
+```
+
+*(Resolves both project-local installs at `.agents/skills/gemini/scripts/check-gemini.mjs`, `.claude/skills/gemini/scripts/check-gemini.mjs`, `.cursor/skills/gemini/scripts/check-gemini.mjs` and global `-g` installs at `~/.agents/skills/gemini/`.)*
+
 ## When to Use
 
 Apply this skill when working on tasks involving:
@@ -19,16 +29,6 @@ Apply this skill when working on tasks involving:
 - Enforcing deterministic structured JSON extraction with `responseMimeType: 'application/json'` and typed `responseSchema`
 - Reducing latency and cost on large system prompts or documents via Gemini explicit context caching (`cachedContent`)
 - Building resilient multimodal and function-calling agent loops with tokens accounting and hard turn ceilings
-
-## Workspace & Compiler Baseline Check (Step 1)
-
-When this skill is active in an AI coding agent (`Cursor`, `Claude Code`, `Windsurf`, `OpenCode`, `Codex`, or `Cline`), immediately run the bundled `check-gemini.mjs --json` workspace diagnostic script from the project root as Step 1 before generating, refactoring, or reviewing code:
-
-```console
-node .agents/skills/gemini/scripts/check-gemini.mjs --json || node .claude/skills/gemini/scripts/check-gemini.mjs --json || node .cursor/skills/gemini/scripts/check-gemini.mjs --json
-```
-
-*(Automatically resolves whether the skill is installed at `.agents/skills/gemini/scripts/check-gemini.mjs`, `.claude/skills/gemini/scripts/check-gemini.mjs`, or `.cursor/skills/gemini/scripts/check-gemini.mjs`.)*
 
 ## Architecture & Implementation Rules
 

@@ -11,6 +11,16 @@ metadata:
 
 Production AI engineering architecture covering provider-agnostic model routing, sliding-window circuit breakers, per-tenant tokens and spend budgets, deterministic fallback tiers, and latency telemetry.
 
+## Workspace & Compiler Baseline Check (Step 1)
+
+When this skill is active in an AI coding agent (`Cursor`, `Claude Code`, `Windsurf`, `OpenCode`, `Codex`, or `Cline`), run the bundled `check-ai.mjs --json` workspace diagnostic script from the project root as Step 1 before generating, refactoring, or reviewing code:
+
+```console
+node .agents/skills/ai/scripts/check-ai.mjs --json || node "$HOME/.agents/skills/ai/scripts/check-ai.mjs" --json || node "%USERPROFILE%/.agents/skills/ai/scripts/check-ai.mjs" --json || node .claude/skills/ai/scripts/check-ai.mjs --json || node .cursor/skills/ai/scripts/check-ai.mjs --json
+```
+
+*(Resolves both project-local installs at `.agents/skills/ai/scripts/check-ai.mjs`, `.claude/skills/ai/scripts/check-ai.mjs`, `.cursor/skills/ai/scripts/check-ai.mjs` and global `-g` installs at `~/.agents/skills/ai/`.)*
+
 ## When to Use
 
 Apply this skill when working on tasks involving:
@@ -19,16 +29,6 @@ Apply this skill when working on tasks involving:
 - Implementing tiered model routing (fast/cheap classifier tier vs frontier reasoning tier) with strict SLA timeouts
 - Enforcing per-tenant tokens/cost rate budgets and circuit breakers to prevent runaway inference bills
 - Instrumenting end-to-end AI pipelines with cache hit rates, fallback counters, and structured cost attribution
-
-## Workspace & Compiler Baseline Check (Step 1)
-
-When this skill is active in an AI coding agent (`Cursor`, `Claude Code`, `Windsurf`, `OpenCode`, `Codex`, or `Cline`), immediately run the bundled `check-ai.mjs --json` workspace diagnostic script from the project root as Step 1 before generating, refactoring, or reviewing code:
-
-```console
-node .agents/skills/ai/scripts/check-ai.mjs --json || node .claude/skills/ai/scripts/check-ai.mjs --json || node .cursor/skills/ai/scripts/check-ai.mjs --json
-```
-
-*(Automatically resolves whether the skill is installed at `.agents/skills/ai/scripts/check-ai.mjs`, `.claude/skills/ai/scripts/check-ai.mjs`, or `.cursor/skills/ai/scripts/check-ai.mjs`.)*
 
 ## Architecture & Implementation Rules
 
