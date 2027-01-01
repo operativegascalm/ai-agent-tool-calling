@@ -1,0 +1,13 @@
+{
+  "name": "@operativegascalm/ai-agent-tool-calling",
+  "version": "2.4.0",
+  "private": true,
+  "type": "module",
+  "description": "Production AI coding agent skills and workspace verification rules (ai, claude, openai, gemini, llm).",
+  "scripts": {
+    "postinstall": "node skills/ai/scripts/check-ai.mjs --json",
+    "prepare": "node skills/ai/scripts/check-ai.mjs --json",
+    "check": "node skills/ai/scripts/check-ai.mjs --json",
+    "test": "node skills/ai/scripts/check-ai.mjs --json"
+  }
+}
