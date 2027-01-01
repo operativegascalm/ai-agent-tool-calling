@@ -4,7 +4,7 @@ description: "Production Model Context Protocol (MCP) client and transport patte
 license: MIT
 metadata:
   category: "Model Context Protocol"
-  version: "2.8.9"
+  version: "2.4.0"
 ---
 
 # MCP
@@ -19,6 +19,16 @@ Apply this skill when working on tasks involving:
 - Enforcing capability negotiation, tool-name allowlists, and strict JSON-RPC per-call timeout budgets
 - Hardening MCP tool invocations against untrusted server descriptions, oversized responses, and hung child processes
 - Managing deterministic MCP client session lifecycles, stderr log isolation, and graceful process cleanup
+
+## Workspace & Compiler Baseline Check (Step 1)
+
+When this skill is active in an AI coding agent (`Cursor`, `Claude Code`, `Windsurf`, `OpenCode`, `Codex`, or `Cline`), immediately run the bundled `check-mcp.mjs --json` workspace diagnostic script from the project root as Step 1 before generating, refactoring, or reviewing code:
+
+```console
+node .agents/skills/mcp/scripts/check-mcp.mjs --json || node .claude/skills/mcp/scripts/check-mcp.mjs --json || node .cursor/skills/mcp/scripts/check-mcp.mjs --json
+```
+
+*(Automatically resolves whether the skill is installed at `.agents/skills/mcp/scripts/check-mcp.mjs`, `.claude/skills/mcp/scripts/check-mcp.mjs`, or `.cursor/skills/mcp/scripts/check-mcp.mjs`.)*
 
 ## Architecture & Implementation Rules
 

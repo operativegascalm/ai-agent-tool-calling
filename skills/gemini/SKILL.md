@@ -4,7 +4,7 @@ description: "Production Google Gemini API architecture using the unified `@goog
 license: MIT
 metadata:
   category: "Frontier Model Providers"
-  version: "2.8.9"
+  version: "2.4.0"
 ---
 
 # Gemini
@@ -19,6 +19,16 @@ Apply this skill when working on tasks involving:
 - Enforcing deterministic structured JSON extraction with `responseMimeType: 'application/json'` and typed `responseSchema`
 - Reducing latency and cost on large system prompts or documents via Gemini explicit context caching (`cachedContent`)
 - Building resilient multimodal and function-calling agent loops with tokens accounting and hard turn ceilings
+
+## Workspace & Compiler Baseline Check (Step 1)
+
+When this skill is active in an AI coding agent (`Cursor`, `Claude Code`, `Windsurf`, `OpenCode`, `Codex`, or `Cline`), immediately run the bundled `check-gemini.mjs --json` workspace diagnostic script from the project root as Step 1 before generating, refactoring, or reviewing code:
+
+```console
+node .agents/skills/gemini/scripts/check-gemini.mjs --json || node .claude/skills/gemini/scripts/check-gemini.mjs --json || node .cursor/skills/gemini/scripts/check-gemini.mjs --json
+```
+
+*(Automatically resolves whether the skill is installed at `.agents/skills/gemini/scripts/check-gemini.mjs`, `.claude/skills/gemini/scripts/check-gemini.mjs`, or `.cursor/skills/gemini/scripts/check-gemini.mjs`.)*
 
 ## Architecture & Implementation Rules
 
