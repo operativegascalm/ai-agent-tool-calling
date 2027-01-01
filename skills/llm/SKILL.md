@@ -16,10 +16,10 @@ Production LLM engineering patterns covering golden evaluation datasets, exact s
 When this skill is active in an AI coding agent (`Cursor`, `Claude Code`, `Windsurf`, `OpenCode`, `Codex`, or `Cline`), run the bundled `check-llm.mjs --json` workspace diagnostic script from the project root as Step 1 before generating, refactoring, or reviewing code:
 
 ```console
-node .agents/skills/llm/scripts/check-llm.mjs --json || node "$HOME/.agents/skills/llm/scripts/check-llm.mjs" --json || node "%USERPROFILE%/.agents/skills/llm/scripts/check-llm.mjs" --json || node .claude/skills/llm/scripts/check-llm.mjs --json || node .cursor/skills/llm/scripts/check-llm.mjs --json
+node .agents/skills/llm/scripts/check-llm.mjs --json
 ```
 
-*(Resolves both project-local installs at `.agents/skills/llm/scripts/check-llm.mjs`, `.claude/skills/llm/scripts/check-llm.mjs`, `.cursor/skills/llm/scripts/check-llm.mjs` and global `-g` installs at `~/.agents/skills/llm/`.)*
+*(If installed under Claude Code or Cursor project paths, run `node .claude/skills/llm/scripts/check-llm.mjs --json` or `node .cursor/skills/llm/scripts/check-llm.mjs --json`; for global `-g` installs, run `node <skill-dir>/scripts/check-llm.mjs --json` using the directory of this `SKILL.md` file.)*
 
 ## When to Use
 

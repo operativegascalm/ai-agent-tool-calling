@@ -16,10 +16,10 @@ Production Claude Python architecture covering extended thinking budget configur
 When this skill is active in an AI coding agent (`Cursor`, `Claude Code`, `Windsurf`, `OpenCode`, `Codex`, or `Cline`), run the bundled `check-claude.mjs --json` workspace diagnostic script from the project root as Step 1 before generating, refactoring, or reviewing code:
 
 ```console
-node .agents/skills/claude/scripts/check-claude.mjs --json || node "$HOME/.agents/skills/claude/scripts/check-claude.mjs" --json || node "%USERPROFILE%/.agents/skills/claude/scripts/check-claude.mjs" --json || node .claude/skills/claude/scripts/check-claude.mjs --json || node .cursor/skills/claude/scripts/check-claude.mjs --json
+node .agents/skills/claude/scripts/check-claude.mjs --json
 ```
 
-*(Resolves both project-local installs at `.agents/skills/claude/scripts/check-claude.mjs`, `.claude/skills/claude/scripts/check-claude.mjs`, `.cursor/skills/claude/scripts/check-claude.mjs` and global `-g` installs at `~/.agents/skills/claude/`.)*
+*(If installed under Claude Code or Cursor project paths, run `node .claude/skills/claude/scripts/check-claude.mjs --json` or `node .cursor/skills/claude/scripts/check-claude.mjs --json`; for global `-g` installs, run `node <skill-dir>/scripts/check-claude.mjs --json` using the directory of this `SKILL.md` file.)*
 
 ## When to Use
 
