@@ -4,6 +4,7 @@
 // Repository Baseline Suite: operativegascalm/ai-agent-tool-calling (edition 04e7d843994d)
 import fs from 'node:fs';
 import path from 'node:path';
+import strictest from '@tsconfig/strictest';
 
 const SKILL_SLUG = "gemini";
 const SKILL_TITLE = "Gemini";

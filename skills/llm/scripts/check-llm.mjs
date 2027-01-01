@@ -4,6 +4,7 @@
 // Repository Baseline Suite: operativegascalm/ai-agent-tool-calling (edition f77a0d5c7326)
 import fs from 'node:fs';
 import path from 'node:path';
+import strictest from '@tsconfig/strictest';
 
 const SKILL_SLUG = "llm";
 const SKILL_TITLE = "LLM";
