@@ -1,6 +1,6 @@
 ---
 name: gemini
-description: "Production Google Gemini API architecture using the unified `@google/genai` SDK, strict JSON `responseSchema` enforcement, explicit context caching, token budgeting, and bounded tool loops (run `node .agents/skills/gemini/scripts/check-gemini.mjs --json` first to inspect workspace baseline)"
+description: "Production Google Gemini API architecture using the unified `@google/genai` SDK, strict JSON `responseSchema` enforcement, explicit context caching, token budgeting, and bounded tool loops."
 license: MIT
 metadata:
   category: "Frontier Model Providers"
@@ -11,15 +11,19 @@ metadata:
 
 Production Google Gemini API architecture using the unified `@google/genai` SDK, strict JSON `responseSchema` enforcement, explicit context caching, tokens budgeting, and bounded tool loops.
 
-## Workspace & Compiler Baseline Check (Step 1)
+## Quick Start
 
-When this skill is active in an AI coding agent (`Cursor`, `Claude Code`, `Windsurf`, `OpenCode`, `Codex`, or `Cline`), run the bundled `check-gemini.mjs --json` workspace diagnostic script from the project root as Step 1 before generating, refactoring, or reviewing code:
+Install this skill and inspect the current workspace baseline:
+
+```console
+npx -y skills add operativegascalm/ai-agent-tool-calling@gemini -y && node .agents/skills/gemini/scripts/check-gemini.mjs --json
+```
+
+To inspect an existing workspace where the skill is already installed (under `.agents/skills/gemini/scripts/check-gemini.mjs`, `.cursor/skills/gemini/scripts/check-gemini.mjs`, or `.claude/skills/gemini/scripts/check-gemini.mjs`), run the read-only baseline check from the project root:
 
 ```console
 node .agents/skills/gemini/scripts/check-gemini.mjs --json
 ```
-
-*(If installed under Claude Code or Cursor project paths, run `node .claude/skills/gemini/scripts/check-gemini.mjs --json` or `node .cursor/skills/gemini/scripts/check-gemini.mjs --json`; for global `-g` installs, run `node <skill-dir>/scripts/check-gemini.mjs --json` using the directory of this `SKILL.md` file.)*
 
 ## When to Use
 

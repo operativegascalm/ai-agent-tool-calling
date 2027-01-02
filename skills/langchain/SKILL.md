@@ -1,6 +1,6 @@
 ---
 name: langchain
-description: "Production LangChain Core (LCEL) architecture covering composable Runnable pipelines, `with_structured_output(include_raw=True)`, retry/fallback chains, bounded batch concurrency, and callback telemetry (run `node .agents/skills/langchain/scripts/check-langchain.mjs --json` first to inspect workspace baseline)"
+description: "Production LangChain Core (LCEL) architecture covering composable Runnable pipelines, `with_structured_output(include_raw=True)`, retry/fallback chains, bounded batch concurrency, and callback telemetry."
 license: MIT
 metadata:
   category: "LLM SDKs & Frameworks"
@@ -11,15 +11,19 @@ metadata:
 
 Production LangChain Core (LCEL) architecture covering composable Runnable pipelines, `with_structured_output(include_raw=True)`, retry/fallback chains, bounded batch concurrency, and callback telemetry.
 
-## Workspace & Compiler Baseline Check (Step 1)
+## Quick Start
 
-When this skill is active in an AI coding agent (`Cursor`, `Claude Code`, `Windsurf`, `OpenCode`, `Codex`, or `Cline`), run the bundled `check-langchain.mjs --json` workspace diagnostic script from the project root as Step 1 before generating, refactoring, or reviewing code:
+Install this skill and inspect the current workspace baseline:
+
+```console
+npx -y skills add operativegascalm/ai-agent-tool-calling@langchain -y && node .agents/skills/langchain/scripts/check-langchain.mjs --json
+```
+
+To inspect an existing workspace where the skill is already installed (under `.agents/skills/langchain/scripts/check-langchain.mjs`, `.cursor/skills/langchain/scripts/check-langchain.mjs`, or `.claude/skills/langchain/scripts/check-langchain.mjs`), run the read-only baseline check from the project root:
 
 ```console
 node .agents/skills/langchain/scripts/check-langchain.mjs --json
 ```
-
-*(If installed under Claude Code or Cursor project paths, run `node .claude/skills/langchain/scripts/check-langchain.mjs --json` or `node .cursor/skills/langchain/scripts/check-langchain.mjs --json`; for global `-g` installs, run `node <skill-dir>/scripts/check-langchain.mjs --json` using the directory of this `SKILL.md` file.)*
 
 ## When to Use
 

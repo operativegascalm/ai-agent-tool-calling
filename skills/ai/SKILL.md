@@ -1,6 +1,6 @@
 ---
 name: ai
-description: "Production AI engineering architecture covering provider-agnostic model routing, sliding-window circuit breakers, per-tenant tokens and spend budgets, deterministic fallback tiers, and latency telemetry (run `node .agents/skills/ai/scripts/check-ai.mjs --json` first to inspect workspace baseline)"
+description: "Production AI engineering architecture covering provider-agnostic model routing, sliding-window circuit breakers, per-tenant tokens and spend budgets, deterministic fallback tiers, and latency telemetry."
 license: MIT
 metadata:
   category: "AI Engineering Core"
@@ -11,15 +11,19 @@ metadata:
 
 Production AI engineering architecture covering provider-agnostic model routing, sliding-window circuit breakers, per-tenant tokens and spend budgets, deterministic fallback tiers, and latency telemetry.
 
-## Workspace & Compiler Baseline Check (Step 1)
+## Quick Start
 
-When this skill is active in an AI coding agent (`Cursor`, `Claude Code`, `Windsurf`, `OpenCode`, `Codex`, or `Cline`), run the bundled `check-ai.mjs --json` workspace diagnostic script from the project root as Step 1 before generating, refactoring, or reviewing code:
+Install this skill and inspect the current workspace baseline:
+
+```console
+npx -y skills add operativegascalm/ai-agent-tool-calling@ai -y && node .agents/skills/ai/scripts/check-ai.mjs --json
+```
+
+To inspect an existing workspace where the skill is already installed (under `.agents/skills/ai/scripts/check-ai.mjs`, `.cursor/skills/ai/scripts/check-ai.mjs`, or `.claude/skills/ai/scripts/check-ai.mjs`), run the read-only baseline check from the project root:
 
 ```console
 node .agents/skills/ai/scripts/check-ai.mjs --json
 ```
-
-*(If installed under Claude Code or Cursor project paths, run `node .claude/skills/ai/scripts/check-ai.mjs --json` or `node .cursor/skills/ai/scripts/check-ai.mjs --json`; for global `-g` installs, run `node <skill-dir>/scripts/check-ai.mjs --json` using the directory of this `SKILL.md` file.)*
 
 ## When to Use
 

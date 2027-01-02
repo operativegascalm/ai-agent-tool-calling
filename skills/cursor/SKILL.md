@@ -1,6 +1,6 @@
 ---
 name: cursor
-description: "Production Cursor IDE agent architecture covering glob-scoped .cursor/rules/*.mdc files, .cursorignore context budgeting, read-only MCP tool policies, and deterministic verification loops (run `node .agents/skills/cursor/scripts/check-cursor.mjs --json` first to inspect workspace baseline)"
+description: "Production Cursor IDE agent architecture covering glob-scoped .cursor/rules/*.mdc files, .cursorignore context budgeting, read-only MCP tool policies, and deterministic verification loops."
 license: MIT
 metadata:
   category: "AI Coding IDEs"
@@ -11,15 +11,19 @@ metadata:
 
 Production Cursor IDE agent architecture covering glob-scoped .cursor/rules/*.mdc files, .cursorignore context budgeting, read-only MCP tool policies, and deterministic verification loops.
 
-## Workspace & Compiler Baseline Check (Step 1)
+## Quick Start
 
-When this skill is active in an AI coding agent (`Cursor`, `Claude Code`, `Windsurf`, `OpenCode`, `Codex`, or `Cline`), run the bundled `check-cursor.mjs --json` workspace diagnostic script from the project root as Step 1 before generating, refactoring, or reviewing code:
+Install this skill and inspect the current workspace baseline:
+
+```console
+npx -y skills add operativegascalm/ai-agent-tool-calling@cursor -y && node .agents/skills/cursor/scripts/check-cursor.mjs --json
+```
+
+To inspect an existing workspace where the skill is already installed (under `.agents/skills/cursor/scripts/check-cursor.mjs`, `.cursor/skills/cursor/scripts/check-cursor.mjs`, or `.claude/skills/cursor/scripts/check-cursor.mjs`), run the read-only baseline check from the project root:
 
 ```console
 node .agents/skills/cursor/scripts/check-cursor.mjs --json
 ```
-
-*(If installed under Claude Code or Cursor project paths, run `node .claude/skills/cursor/scripts/check-cursor.mjs --json` or `node .cursor/skills/cursor/scripts/check-cursor.mjs --json`; for global `-g` installs, run `node <skill-dir>/scripts/check-cursor.mjs --json` using the directory of this `SKILL.md` file.)*
 
 ## When to Use
 

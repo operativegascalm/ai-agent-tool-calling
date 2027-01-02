@@ -1,6 +1,6 @@
 ---
 name: openai
-description: "Production OpenAI API architecture using the official Responses API, strict JSON Schema / Zod Structured Outputs, refusal detection, data-minimization flags (`store: false`), and request-ID telemetry (run `node .agents/skills/openai/scripts/check-openai.mjs --json` first to inspect workspace baseline)"
+description: "Production OpenAI API architecture using the official Responses API, strict JSON Schema / Zod Structured Outputs, refusal detection, data-minimization flags (`store: false`), and request-ID telemetry."
 license: MIT
 metadata:
   category: "Frontier Model Providers"
@@ -11,15 +11,19 @@ metadata:
 
 Production OpenAI API architecture using the official Responses API, strict JSON Schema / Zod Structured Outputs, refusal detection, data-minimization flags (`store: false`), and request-ID telemetry.
 
-## Workspace & Compiler Baseline Check (Step 1)
+## Quick Start
 
-When this skill is active in an AI coding agent (`Cursor`, `Claude Code`, `Windsurf`, `OpenCode`, `Codex`, or `Cline`), run the bundled `check-openai.mjs --json` workspace diagnostic script from the project root as Step 1 before generating, refactoring, or reviewing code:
+Install this skill and inspect the current workspace baseline:
+
+```console
+npx -y skills add operativegascalm/ai-agent-tool-calling@openai -y && node .agents/skills/openai/scripts/check-openai.mjs --json
+```
+
+To inspect an existing workspace where the skill is already installed (under `.agents/skills/openai/scripts/check-openai.mjs`, `.cursor/skills/openai/scripts/check-openai.mjs`, or `.claude/skills/openai/scripts/check-openai.mjs`), run the read-only baseline check from the project root:
 
 ```console
 node .agents/skills/openai/scripts/check-openai.mjs --json
 ```
-
-*(If installed under Claude Code or Cursor project paths, run `node .claude/skills/openai/scripts/check-openai.mjs --json` or `node .cursor/skills/openai/scripts/check-openai.mjs --json`; for global `-g` installs, run `node <skill-dir>/scripts/check-openai.mjs --json` using the directory of this `SKILL.md` file.)*
 
 ## When to Use
 

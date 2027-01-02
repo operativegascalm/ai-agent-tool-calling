@@ -1,6 +1,6 @@
 ---
 name: rag
-description: "Production Retrieval-Augmented Generation (RAG) architecture covering structure-aware chunking, tenant ACL pre-filtering, hybrid BM25 + dense Reciprocal Rank Fusion (RRF), and grounded abstention gates (run `node .agents/skills/rag/scripts/check-rag.mjs --json` first to inspect workspace baseline)"
+description: "Production Retrieval-Augmented Generation (RAG) architecture covering structure-aware chunking, tenant ACL pre-filtering, hybrid BM25 + dense Reciprocal Rank Fusion (RRF), and grounded abstention gates."
 license: MIT
 metadata:
   category: "Retrieval & Agent Patterns"
@@ -11,15 +11,19 @@ metadata:
 
 Production Retrieval-Augmented Generation (RAG) architecture covering structure-aware chunking, tenant ACL pre-filtering, hybrid BM25 + dense Reciprocal Rank Fusion (RRF), and grounded abstention gates.
 
-## Workspace & Compiler Baseline Check (Step 1)
+## Quick Start
 
-When this skill is active in an AI coding agent (`Cursor`, `Claude Code`, `Windsurf`, `OpenCode`, `Codex`, or `Cline`), run the bundled `check-rag.mjs --json` workspace diagnostic script from the project root as Step 1 before generating, refactoring, or reviewing code:
+Install this skill and inspect the current workspace baseline:
+
+```console
+npx -y skills add operativegascalm/ai-agent-tool-calling@rag -y && node .agents/skills/rag/scripts/check-rag.mjs --json
+```
+
+To inspect an existing workspace where the skill is already installed (under `.agents/skills/rag/scripts/check-rag.mjs`, `.cursor/skills/rag/scripts/check-rag.mjs`, or `.claude/skills/rag/scripts/check-rag.mjs`), run the read-only baseline check from the project root:
 
 ```console
 node .agents/skills/rag/scripts/check-rag.mjs --json
 ```
-
-*(If installed under Claude Code or Cursor project paths, run `node .claude/skills/rag/scripts/check-rag.mjs --json` or `node .cursor/skills/rag/scripts/check-rag.mjs --json`; for global `-g` installs, run `node <skill-dir>/scripts/check-rag.mjs --json` using the directory of this `SKILL.md` file.)*
 
 ## When to Use
 
