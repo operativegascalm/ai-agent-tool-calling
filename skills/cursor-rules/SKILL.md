@@ -44,7 +44,7 @@ Apply this skill when working on tasks involving:
 ### 2. Automated `.mdc` CI Linting & Repository Drift Prevention
 - Run a zero-dependency CI linter over `.cursor/rules/**/*.mdc` on every pull request to enforce valid YAML frontmatter, unique `description` scalars, bounded line counts, and non-empty globs on scoped rules.
 - Verify that every glob directory prefix declared in `.mdc` frontmatter actually exists in the repository so folder renames never silently disable critical architecture rules.
-- Flag accidental secrets patterns, hardcoded workstation paths, or broken local command references inside `.mdc` files before they get committed and broadcast to the team.
+- Flag accidental secret patterns, hardcoded workstation paths, or broken local command references inside `.mdc` files before they get committed and broadcast to the team.
 
 ### 3. Reference Pattern (`scripts/lint-cursor-rules.mjs`)
 
@@ -94,7 +94,7 @@ export async function lintCursorRulesDir(rulesDir) {
     const raw = (await readFile(path.join(rulesDir, file.name), 'utf8')).replace(/\r\n/g, '\n');
     const lineCount = raw.split('\n').length;
     if (lineCount > MAX_RULE_LINES) issues.push({ file: file.name, error: `Exceeds ${MAX_RULE_LINES}-line budget (${lineCount} lines)` });
-    if (SECRET_PATTERN_RE.test(raw)) issues.push({ file: file.name, error: 'Rule file contains a hardcoded secrets pattern' });
+    if (SECRET_PATTERN_RE.test(raw)) issues.push({ file: file.name, error: 'Rule file contains a hardcoded secret pattern' });
     let parsed;
     try {
       parsed = parseMdcFrontmatter(raw);

@@ -80,12 +80,12 @@ export class OpenAiTriageService {
   private readonly client: OpenAI;
   private readonly model: string;
 
-  constructor(options: { readonly apiKeys: string; readonly model?: string }) {
-    if (!options.apiKeys.trim()) {
+  constructor(options: { readonly apiKey: string; readonly model?: string }) {
+    if (!options.apiKey.trim()) {
       throw new Error('Missing OpenAI API key');
     }
     this.client = new OpenAI({
-      apiKeys: options.apiKeys,
+      apiKey: options.apiKey,
       maxRetries: 2,
       timeout: 20_000,
     });

@@ -9,7 +9,7 @@ metadata:
 
 # Gemini
 
-Production Google Gemini API architecture using the unified `@google/genai` SDK, strict JSON `responseSchema` enforcement, explicit context caching, tokens budgeting, and bounded tool loops.
+Production Google Gemini API architecture using the unified `@google/genai` SDK, strict JSON `responseSchema` enforcement, explicit context caching, token budgeting, and bounded tool loops.
 
 ## Quick Start
 
@@ -32,7 +32,7 @@ Apply this skill when working on tasks involving:
 - Integrating Gemini 2.5 Pro/Flash models via the official `@google/genai` SDK (migrating off deprecated `@google/generative-ai`)
 - Enforcing deterministic structured JSON extraction with `responseMimeType: 'application/json'` and typed `responseSchema`
 - Reducing latency and cost on large system prompts or documents via Gemini explicit context caching (`cachedContent`)
-- Building resilient multimodal and function-calling agent loops with tokens accounting and hard turn ceilings
+- Building resilient multimodal and function-calling agent loops with token accounting and hard turn ceilings
 
 ## Architecture & Implementation Rules
 
@@ -44,7 +44,7 @@ Apply this skill when working on tasks involving:
 ### 2. Bounded Tool Loops, Multimodal Limits & Resilient Timeout Budgets
 - Bound every Gemini function-calling loop with an explicit `maxToolTurns` ceiling and validate every returned `functionCall.args` object against a local schema before executing tools.
 - Upload large PDFs, audio, or video assets via the Files API with explicit lifecycle cleanup (`files.delete`) instead of inlining huge base64 blobs in JSON bodies.
-- Wrap every `generateContent` call with a hard timeout/abort budget, retry strictly on transient 429/503/504 responses with jittered backoff, and record `usageMetadata` tokens counts per tenant.
+- Wrap every `generateContent` call with a hard timeout/abort budget, retry strictly on transient 429/503/504 responses with jittered backoff, and record `usageMetadata` token counts per tenant.
 
 ### 3. Reference Pattern (`src/ai/geminiStructuredClient.ts`)
 
@@ -88,11 +88,11 @@ export class GeminiTriageClient {
   private readonly ai: GoogleGenAI;
   private readonly model: string;
 
-  constructor(apiKeys: string, model = 'gemini-2.5-flash') {
-    if (!apiKeys.trim()) {
+  constructor(apiKey: string, model = 'gemini-2.5-flash') {
+    if (!apiKey.trim()) {
       throw new Error('Missing Gemini API key');
     }
-    this.ai = new GoogleGenAI({ apiKeys });
+    this.ai = new GoogleGenAI({ apiKey });
     this.model = model;
   }
 
@@ -111,7 +111,7 @@ export class GeminiTriageClient {
       });
       const inputTokens = tokenCheck.totalTokens ?? 0;
       if (inputTokens > MAX_INPUT_TOKENS) {
-        throw new Error(`Input tokens budget exceeded (${inputTokens} > ${MAX_INPUT_TOKENS})`);
+        throw new Error(`Input token budget exceeded (${inputTokens} > ${MAX_INPUT_TOKENS})`);
       }
 
       const response = await this.ai.models.generateContent({
@@ -177,7 +177,7 @@ node .agents/skills/gemini/scripts/check-gemini.mjs --json
 
 ## Implementation Workflow
 
-1. **Baseline Workspace Scan**: Run `node .agents/skills/gemini/scripts/check-gemini.mjs --json` from the workspace root first to capture active manifests, target file inventory, and baseline gate status in one read-only pass. Inspect `@google/genai` client initialization, pinned model IDs, `responseSchema` contracts, and tokens/timeout budgets before editing.
+1. **Baseline Workspace Scan**: Run `node .agents/skills/gemini/scripts/check-gemini.mjs --json` from the workspace root first to capture active manifests, target file inventory, and baseline gate status in one read-only pass. Inspect `@google/genai` client initialization, pinned model IDs, `responseSchema` contracts, and token/timeout budgets before editing.
 2. Implement composable changes following `references/architecture-rules.md`.
 3. Add or update deterministic tests covering nominal paths, boundary conditions, and failure states.
 4. **Post-Edit Verification**: Run `node .agents/skills/gemini/scripts/check-gemini.mjs --strict` to verify workspace baseline invariants and walk through `references/verification-checklist.md` before finalizing.
