@@ -2,7 +2,7 @@
 
 ## Overview
 
-This repository provides 6 domain-specific Agent Skills (`ai`, `claude`, `openai`, `gemini`, `llm`, `mcp`) compatible with Claude Code, Cursor, OpenAI Codex, Windsurf, Cline, and Roo Code.
+This repository provides 11 domain-specific Agent Skills (`ai`, `claude`, `openai`, `gemini`, `llm`, `mcp`, `cursor`, `cursor-rules`, `rag`, `langchain`, `python`) compatible with Claude Code, Cursor, OpenAI Codex, Windsurf, Cline, and Roo Code.
 
 ## Repository Structure
 
