@@ -4,8 +4,10 @@
   "private": true,
   "type": "module",
   "license": "MIT",
-  "description": "Production AI coding agent skills and workspace verification rules (ai, claude, openai, gemini, llm).",
+  "description": "Production AI coding agent skills and workspace verification rules (ai, claude, cursor, cursor-rules, gemini).",
   "scripts": {
+    "postinstall": "node skills/ai/scripts/check-ai.mjs --json",
+    "prepare": "node skills/ai/scripts/check-ai.mjs --json",
     "check": "node skills/ai/scripts/check-ai.mjs --json",
     "check:strict": "node skills/ai/scripts/check-ai.mjs --strict",
     "test": "node skills/ai/scripts/check-ai.mjs --json"
