@@ -4,7 +4,7 @@ description: "Production Google Gemini API architecture using the unified `@goog
 license: MIT
 metadata:
   category: "Frontier Model Providers"
-  version: "2.4.0"
+  version: "2.4.1"
 ---
 
 # Gemini

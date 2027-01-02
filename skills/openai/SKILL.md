@@ -4,7 +4,7 @@ description: "Production OpenAI API architecture using the official Responses AP
 license: MIT
 metadata:
   category: "Frontier Model Providers"
-  version: "2.4.0"
+  version: "2.4.1"
 ---
 
 # OpenAI

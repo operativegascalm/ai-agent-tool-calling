@@ -1,10 +1,15 @@
 {
-  "name": "@operativegascalm/ai-check",
-  "version": "2.4.0",
+  "name": "ai-skill-tools",
+  "version": "2.4.1",
   "private": true,
   "type": "module",
   "license": "MIT",
+  "scripts": {
+    "check": "node scripts/check-ai.mjs --json",
+    "check:strict": "node scripts/check-ai.mjs --strict",
+    "check:schema": "node scripts/check-ai.mjs --schema"
+  },
   "dependencies": {
-    "@tsconfig/strictest": "^2.0.5"
+    "minimist": "^1.2.8"
   }
 }
