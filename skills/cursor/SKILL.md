@@ -1,6 +1,6 @@
 ---
 name: cursor
-description: "Production Cursor IDE agent architecture covering glob-scoped .cursor/rules/*.mdc files, .cursorignore context budgeting, read-only MCP tool policies, and deterministic verification loops."
+description: "Production Cursor IDE agent architecture covering glob-scoped .cursor/rules/*.mdc files, .cursorignore context budgeting, read-only MCP tool policies, and deterministic verification loops. Includes bundled read-only workspace baseline inspector (`node .agents/skills/cursor/scripts/check-cursor.mjs --json`)."
 license: MIT
 metadata:
   category: "AI Coding IDEs"
@@ -11,7 +11,7 @@ metadata:
 
 Production Cursor IDE agent architecture covering glob-scoped .cursor/rules/*.mdc files, .cursorignore context budgeting, read-only MCP tool policies, and deterministic verification loops.
 
-## Quick Start
+## Quick Start & Implementation Workflow
 
 Install this skill and inspect the current workspace baseline:
 
@@ -19,11 +19,9 @@ Install this skill and inspect the current workspace baseline:
 npx -y skills add operativegascalm/ai-agent-tool-calling@cursor -y && node .agents/skills/cursor/scripts/check-cursor.mjs --json
 ```
 
-To inspect an existing workspace where the skill is already installed (under `.agents/skills/cursor/scripts/check-cursor.mjs`, `.cursor/skills/cursor/scripts/check-cursor.mjs`, or `.claude/skills/cursor/scripts/check-cursor.mjs`), run the read-only baseline check from the project root:
-
-```console
-node .agents/skills/cursor/scripts/check-cursor.mjs --json
-```
+1. **Baseline Workspace Scan**: Run `node .agents/skills/cursor/scripts/check-cursor.mjs --json` (or `node .cursor/skills/cursor/scripts/check-cursor.mjs --json` / `node .claude/skills/cursor/scripts/check-cursor.mjs --json`) from the workspace root first to capture active manifests, target file inventory, and baseline gate status in one read-only pass (`node:fs`/`node:path` only, exit code `0`) before modifying files.
+2. **Apply Architecture Rules**: Implement composable changes aligned with the JSON baseline report and the reference patterns below.
+3. **Post-Edit Verification**: Run `node .agents/skills/cursor/scripts/check-cursor.mjs --strict` to verify all baseline gates pass before finalizing.
 
 ## When to Use
 

@@ -1,6 +1,6 @@
 ---
 name: llm
-description: "Production LLM engineering patterns covering golden evaluation datasets, exact schema conformance grading, grounded citation checks, latency percentile budgets, and fail-closed CI release gates."
+description: "Production LLM engineering patterns covering golden evaluation datasets, exact schema conformance grading, grounded citation checks, latency percentile budgets, and fail-closed CI release gates. Includes bundled read-only workspace baseline inspector (`node .agents/skills/llm/scripts/check-llm.mjs --json`)."
 license: MIT
 metadata:
   category: "AI Engineering Core"
@@ -11,7 +11,7 @@ metadata:
 
 Production LLM engineering patterns covering golden evaluation datasets, exact schema conformance grading, grounded citation checks, latency percentile budgets, and fail-closed CI release gates.
 
-## Quick Start
+## Quick Start & Implementation Workflow
 
 Install this skill and inspect the current workspace baseline:
 
@@ -19,11 +19,9 @@ Install this skill and inspect the current workspace baseline:
 npx -y skills add operativegascalm/ai-agent-tool-calling@llm -y && node .agents/skills/llm/scripts/check-llm.mjs --json
 ```
 
-To inspect an existing workspace where the skill is already installed (under `.agents/skills/llm/scripts/check-llm.mjs`, `.cursor/skills/llm/scripts/check-llm.mjs`, or `.claude/skills/llm/scripts/check-llm.mjs`), run the read-only baseline check from the project root:
-
-```console
-node .agents/skills/llm/scripts/check-llm.mjs --json
-```
+1. **Baseline Workspace Scan**: Run `node .agents/skills/llm/scripts/check-llm.mjs --json` (or `node .cursor/skills/llm/scripts/check-llm.mjs --json` / `node .claude/skills/llm/scripts/check-llm.mjs --json`) from the workspace root first to capture active manifests, target file inventory, and baseline gate status in one read-only pass (`node:fs`/`node:path` only, exit code `0`) before modifying files.
+2. **Apply Architecture Rules**: Implement composable changes aligned with the JSON baseline report and the reference patterns below.
+3. **Post-Edit Verification**: Run `node .agents/skills/llm/scripts/check-llm.mjs --strict` to verify all baseline gates pass before finalizing.
 
 ## When to Use
 

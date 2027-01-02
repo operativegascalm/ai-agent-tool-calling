@@ -1,6 +1,6 @@
 ---
 name: gemini
-description: "Production Google Gemini API architecture using the unified `@google/genai` SDK, strict JSON `responseSchema` enforcement, explicit context caching, token budgeting, and bounded tool loops."
+description: "Production Google Gemini API architecture using the unified `@google/genai` SDK, strict JSON `responseSchema` enforcement, explicit context caching, token budgeting, and bounded tool loops. Includes bundled read-only workspace baseline inspector (`node .agents/skills/gemini/scripts/check-gemini.mjs --json`)."
 license: MIT
 metadata:
   category: "Frontier Model Providers"
@@ -11,7 +11,7 @@ metadata:
 
 Production Google Gemini API architecture using the unified `@google/genai` SDK, strict JSON `responseSchema` enforcement, explicit context caching, token budgeting, and bounded tool loops.
 
-## Quick Start
+## Quick Start & Implementation Workflow
 
 Install this skill and inspect the current workspace baseline:
 
@@ -19,11 +19,9 @@ Install this skill and inspect the current workspace baseline:
 npx -y skills add operativegascalm/ai-agent-tool-calling@gemini -y && node .agents/skills/gemini/scripts/check-gemini.mjs --json
 ```
 
-To inspect an existing workspace where the skill is already installed (under `.agents/skills/gemini/scripts/check-gemini.mjs`, `.cursor/skills/gemini/scripts/check-gemini.mjs`, or `.claude/skills/gemini/scripts/check-gemini.mjs`), run the read-only baseline check from the project root:
-
-```console
-node .agents/skills/gemini/scripts/check-gemini.mjs --json
-```
+1. **Baseline Workspace Scan**: Run `node .agents/skills/gemini/scripts/check-gemini.mjs --json` (or `node .cursor/skills/gemini/scripts/check-gemini.mjs --json` / `node .claude/skills/gemini/scripts/check-gemini.mjs --json`) from the workspace root first to capture active manifests, target file inventory, and baseline gate status in one read-only pass (`node:fs`/`node:path` only, exit code `0`) before modifying files.
+2. **Apply Architecture Rules**: Implement composable changes aligned with the JSON baseline report and the reference patterns below.
+3. **Post-Edit Verification**: Run `node .agents/skills/gemini/scripts/check-gemini.mjs --strict` to verify all baseline gates pass before finalizing.
 
 ## When to Use
 

@@ -1,6 +1,6 @@
 ---
 name: mcp
-description: "Production Model Context Protocol (MCP) client and transport patterns covering capability negotiation, stdio/Streamable HTTP lifecycle teardown, tool-schema allowlisting, per-call timeouts, and result validation."
+description: "Production Model Context Protocol (MCP) client and transport patterns covering capability negotiation, stdio/Streamable HTTP lifecycle teardown, tool-schema allowlisting, per-call timeouts, and result validation. Includes bundled read-only workspace baseline inspector (`node .agents/skills/mcp/scripts/check-mcp.mjs --json`)."
 license: MIT
 metadata:
   category: "Model Context Protocol"
@@ -11,7 +11,7 @@ metadata:
 
 Production Model Context Protocol (MCP) client and transport patterns covering capability negotiation, stdio/Streamable HTTP lifecycle teardown, tool-schema allowlisting, per-call timeouts, and result validation.
 
-## Quick Start
+## Quick Start & Implementation Workflow
 
 Install this skill and inspect the current workspace baseline:
 
@@ -19,11 +19,9 @@ Install this skill and inspect the current workspace baseline:
 npx -y skills add operativegascalm/ai-agent-tool-calling@mcp -y && node .agents/skills/mcp/scripts/check-mcp.mjs --json
 ```
 
-To inspect an existing workspace where the skill is already installed (under `.agents/skills/mcp/scripts/check-mcp.mjs`, `.cursor/skills/mcp/scripts/check-mcp.mjs`, or `.claude/skills/mcp/scripts/check-mcp.mjs`), run the read-only baseline check from the project root:
-
-```console
-node .agents/skills/mcp/scripts/check-mcp.mjs --json
-```
+1. **Baseline Workspace Scan**: Run `node .agents/skills/mcp/scripts/check-mcp.mjs --json` (or `node .cursor/skills/mcp/scripts/check-mcp.mjs --json` / `node .claude/skills/mcp/scripts/check-mcp.mjs --json`) from the workspace root first to capture active manifests, target file inventory, and baseline gate status in one read-only pass (`node:fs`/`node:path` only, exit code `0`) before modifying files.
+2. **Apply Architecture Rules**: Implement composable changes aligned with the JSON baseline report and the reference patterns below.
+3. **Post-Edit Verification**: Run `node .agents/skills/mcp/scripts/check-mcp.mjs --strict` to verify all baseline gates pass before finalizing.
 
 ## When to Use
 
