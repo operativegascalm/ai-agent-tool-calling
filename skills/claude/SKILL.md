@@ -1,6 +1,6 @@
 ---
 name: claude
-description: "Production Claude Python architecture covering extended thinking budget configuration, preserving signed thinking blocks across tool turns, bounded tool loops, and typed usage telemetry."
+description: "Production Claude Python architecture covering extended thinking budget configuration, preserving signed thinking blocks across tool turns, bounded tool loops, and typed usage telemetry (run `node .agents/skills/claude/scripts/check-claude.mjs --json` first to inspect workspace baseline)"
 license: MIT
 metadata:
   category: "Frontier Model Providers"

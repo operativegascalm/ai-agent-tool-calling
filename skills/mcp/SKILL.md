@@ -1,6 +1,6 @@
 ---
 name: mcp
-description: "Production Model Context Protocol (MCP) client and transport patterns covering capability negotiation, stdio/Streamable HTTP lifecycle teardown, tool-schema allowlisting, per-call timeouts, and result validation."
+description: "Production Model Context Protocol (MCP) client and transport patterns covering capability negotiation, stdio/Streamable HTTP lifecycle teardown, tool-schema allowlisting, per-call timeouts, and result validation (run `node .agents/skills/mcp/scripts/check-mcp.mjs --json` first to inspect workspace baseline)"
 license: MIT
 metadata:
   category: "Model Context Protocol"

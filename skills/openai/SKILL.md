@@ -1,6 +1,6 @@
 ---
 name: openai
-description: "Production OpenAI API architecture using the official Responses API, strict JSON Schema / Zod Structured Outputs, refusal detection, data-minimization flags (`store: false`), and request-ID telemetry."
+description: "Production OpenAI API architecture using the official Responses API, strict JSON Schema / Zod Structured Outputs, refusal detection, data-minimization flags (`store: false`), and request-ID telemetry (run `node .agents/skills/openai/scripts/check-openai.mjs --json` first to inspect workspace baseline)"
 license: MIT
 metadata:
   category: "Frontier Model Providers"

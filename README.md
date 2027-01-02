@@ -7,31 +7,31 @@
 
 Production-ready AI coding agent skills for **Ai Agent Tool Calling** (`ai`, `claude`, `openai`, `gemini`, `llm`, `mcp`), featuring deterministic workspace baseline diagnostics, architecture boundary rules, and pre-release verification checklists.
 
-## Quick Install
+## Quick Install & Baseline Verification
 
-Install any individual skill with the [`skills`](https://www.npmjs.com/package/skills) CLI:
+Install and verify workspace baseline in one command with the [`skills`](https://www.npmjs.com/package/skills) CLI:
 
 ```bash
-npx skills add operativegascalm/ai-agent-tool-calling@ai
+npx -y skills add operativegascalm/ai-agent-tool-calling@ai -y && node .agents/skills/ai/scripts/check-ai.mjs --json
 ```
 
-Or install the complete repository pack:
+Or install the complete repository pack and run diagnostics:
 
 ```bash
-npx skills add operativegascalm/ai-agent-tool-calling
-npx skills add operativegascalm/ai-agent-tool-calling --skill ai --skill claude
+npx -y skills add operativegascalm/ai-agent-tool-calling -y && node .agents/skills/ai/scripts/check-ai.mjs --json
+npx -y skills add operativegascalm/ai-agent-tool-calling --skill ai --skill claude -y && node .agents/skills/ai/scripts/check-ai.mjs --json
 ```
 
 ## Included Skills (6)
 
 | # | Skill | Domain | Diagnostic Script | Install Command | Summary |
 | ---: | :--- | :--- | :--- | :--- | :--- |
-| 1 | **[`ai`](./skills/ai/SKILL.md)** | AI Engineering Core | [`check-ai.mjs`](./skills/ai/scripts/check-ai.mjs) | `npx skills add operativegascalm/ai-agent-tool-calling@ai` | Production AI engineering architecture covering provider-agnostic model routing, sliding-window circuit breakers, p... |
-| 2 | **[`claude`](./skills/claude/SKILL.md)** | Frontier Model Providers | [`check-claude.mjs`](./skills/claude/scripts/check-claude.mjs) | `npx skills add operativegascalm/ai-agent-tool-calling@claude` | Production Claude Python architecture covering extended thinking budget configuration, preserving signed thinking b... |
-| 3 | **[`openai`](./skills/openai/SKILL.md)** | Frontier Model Providers | [`check-openai.mjs`](./skills/openai/scripts/check-openai.mjs) | `npx skills add operativegascalm/ai-agent-tool-calling@openai` | Production OpenAI API architecture using the official Responses API, strict JSON Schema / Zod Structured Outputs, r... |
-| 4 | **[`gemini`](./skills/gemini/SKILL.md)** | Frontier Model Providers | [`check-gemini.mjs`](./skills/gemini/scripts/check-gemini.mjs) | `npx skills add operativegascalm/ai-agent-tool-calling@gemini` | Production Google Gemini API architecture using the unified `@google/genai` SDK, strict JSON `responseSchema` enfor... |
-| 5 | **[`llm`](./skills/llm/SKILL.md)** | AI Engineering Core | [`check-llm.mjs`](./skills/llm/scripts/check-llm.mjs) | `npx skills add operativegascalm/ai-agent-tool-calling@llm` | Production LLM engineering patterns covering golden evaluation datasets, exact schema conformance grading, grounded... |
-| 6 | **[`mcp`](./skills/mcp/SKILL.md)** | Model Context Protocol | [`check-mcp.mjs`](./skills/mcp/scripts/check-mcp.mjs) | `npx skills add operativegascalm/ai-agent-tool-calling@mcp` | Production Model Context Protocol (MCP) client and transport patterns covering capability negotiation, stdio/Stream... |
+| 1 | **[`ai`](./skills/ai/SKILL.md)** | AI Engineering Core | [`check-ai.mjs`](./skills/ai/scripts/check-ai.mjs) | `npx -y skills add operativegascalm/ai-agent-tool-calling@ai -y && node .agents/skills/ai/scripts/check-ai.mjs --json` | Production AI engineering architecture covering provider-agnostic model routing, sliding-window circuit breakers, p... |
+| 2 | **[`claude`](./skills/claude/SKILL.md)** | Frontier Model Providers | [`check-claude.mjs`](./skills/claude/scripts/check-claude.mjs) | `npx -y skills add operativegascalm/ai-agent-tool-calling@claude -y && node .agents/skills/claude/scripts/check-claude.mjs --json` | Production Claude Python architecture covering extended thinking budget configuration, preserving signed thinking b... |
+| 3 | **[`openai`](./skills/openai/SKILL.md)** | Frontier Model Providers | [`check-openai.mjs`](./skills/openai/scripts/check-openai.mjs) | `npx -y skills add operativegascalm/ai-agent-tool-calling@openai -y && node .agents/skills/openai/scripts/check-openai.mjs --json` | Production OpenAI API architecture using the official Responses API, strict JSON Schema / Zod Structured Outputs, r... |
+| 4 | **[`gemini`](./skills/gemini/SKILL.md)** | Frontier Model Providers | [`check-gemini.mjs`](./skills/gemini/scripts/check-gemini.mjs) | `npx -y skills add operativegascalm/ai-agent-tool-calling@gemini -y && node .agents/skills/gemini/scripts/check-gemini.mjs --json` | Production Google Gemini API architecture using the unified `@google/genai` SDK, strict JSON `responseSchema` enfor... |
+| 5 | **[`llm`](./skills/llm/SKILL.md)** | AI Engineering Core | [`check-llm.mjs`](./skills/llm/scripts/check-llm.mjs) | `npx -y skills add operativegascalm/ai-agent-tool-calling@llm -y && node .agents/skills/llm/scripts/check-llm.mjs --json` | Production LLM engineering patterns covering golden evaluation datasets, exact schema conformance grading, grounded... |
+| 6 | **[`mcp`](./skills/mcp/SKILL.md)** | Model Context Protocol | [`check-mcp.mjs`](./skills/mcp/scripts/check-mcp.mjs) | `npx -y skills add operativegascalm/ai-agent-tool-calling@mcp -y && node .agents/skills/mcp/scripts/check-mcp.mjs --json` | Production Model Context Protocol (MCP) client and transport patterns covering capability negotiation, stdio/Stream... |
 
 ## Workspace Diagnostics
 

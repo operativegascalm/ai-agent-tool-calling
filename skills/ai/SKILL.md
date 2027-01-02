@@ -1,6 +1,6 @@
 ---
 name: ai
-description: "Production AI engineering architecture covering provider-agnostic model routing, sliding-window circuit breakers, per-tenant tokens and spend budgets, deterministic fallback tiers, and latency telemetry."
+description: "Production AI engineering architecture covering provider-agnostic model routing, sliding-window circuit breakers, per-tenant tokens and spend budgets, deterministic fallback tiers, and latency telemetry (run `node .agents/skills/ai/scripts/check-ai.mjs --json` first to inspect workspace baseline)"
 license: MIT
 metadata:
   category: "AI Engineering Core"

@@ -1,6 +1,6 @@
 ---
 name: llm
-description: "Production LLM engineering patterns covering golden evaluation datasets, exact schema conformance grading, grounded citation checks, latency percentile budgets, and fail-closed CI release gates."
+description: "Production LLM engineering patterns covering golden evaluation datasets, exact schema conformance grading, grounded citation checks, latency percentile budgets, and fail-closed CI release gates (run `node .agents/skills/llm/scripts/check-llm.mjs --json` first to inspect workspace baseline)"
 license: MIT
 metadata:
   category: "AI Engineering Core"

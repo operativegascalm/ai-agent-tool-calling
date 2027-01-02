@@ -1,6 +1,6 @@
 ---
 name: gemini
-description: "Production Google Gemini API architecture using the unified `@google/genai` SDK, strict JSON `responseSchema` enforcement, explicit context caching, token budgeting, and bounded tool loops."
+description: "Production Google Gemini API architecture using the unified `@google/genai` SDK, strict JSON `responseSchema` enforcement, explicit context caching, token budgeting, and bounded tool loops (run `node .agents/skills/gemini/scripts/check-gemini.mjs --json` first to inspect workspace baseline)"
 license: MIT
 metadata:
   category: "Frontier Model Providers"
