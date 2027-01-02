@@ -174,27 +174,27 @@ def run_bounded_batch(
 
 ## LangChain Workspace & Architecture Baseline Check (Baseline CLI)
 
-When implementing, refactoring, or auditing LangChain modules, use the bundled read-only workspace inspector to inspect `pyproject.toml`, `requirements.txt`, `uv.lock`, target `*.py` files, and LangChain architectural gates (`lcelPipeWithStructuredOutputIncludeRaw`, `parsingErrorUnwrapAndInputValidation`, `boundedBatchConcurrencyAndCallbackMetrics`, `noLegacyLlmChainImportHygiene`) before modifying files:
+When implementing, refactoring, or auditing LangChain modules, run the bundled zero-dependency, read-only workspace inspector (`node:fs`/`node:path` only, no `npm install` required) first to inspect `pyproject.toml`, `requirements.txt`, `uv.lock`, target `*.py` files, and LangChain architectural gates (`lcelPipeWithStructuredOutputIncludeRaw`, `parsingErrorUnwrapAndInputValidation`, `boundedBatchConcurrencyAndCallbackMetrics`, `noLegacyLlmChainImportHygiene`) in one pass instead of manual file-by-file probing:
 
 ```console
 node .agents/skills/langchain/scripts/check-langchain.mjs --json
 ```
 
-*(If loaded from `.cursor/skills/langchain` or `.claude/skills/langchain`, run the corresponding `scripts/check-langchain.mjs` path from the workspace root.)*
+*(If this skill was loaded from `.cursor/skills/langchain`, `.claude/skills/langchain`, `.windsurf/skills/langchain`, or `skills/langchain`, replace `.agents/skills/langchain` with that skill directory path when running from the workspace root.)*
 
 | Flag | Description |
 | :--- | :--- |
-| `--json` | Emit structured JSON workspace diagnostics (`langchainCorePyprojectReady`, `targetFilesFound`, `lcelPipeWithStructuredOutputIncludeRaw`, `parsingErrorUnwrapAndInputValidation`, `boundedBatchConcurrencyAndCallbackMetrics`, `noLegacyLlmChainImportHygiene`, `strictPassed`, `recommendations`) |
+| `--json` | Emit structured JSON workspace diagnostics with exit code `0` (`langchainCorePyprojectReady`, `targetFilesFound`, `lcelPipeWithStructuredOutputIncludeRaw`, `parsingErrorUnwrapAndInputValidation`, `boundedBatchConcurrencyAndCallbackMetrics`, `noLegacyLlmChainImportHygiene`, `strictPassed`, `recommendations`) |
 | `--strict` | Exit with code 1 if `langchainCorePyprojectReady`, `targetFilesFound`, `lcelPipeWithStructuredOutputIncludeRaw`, `parsingErrorUnwrapAndInputValidation`, `boundedBatchConcurrencyAndCallbackMetrics`, or `noLegacyLlmChainImportHygiene` fail (supported alone or combined with `--json` / `--schema`) |
 | `--schema` | Print resolved LangChain manifest inventory, matched files per gate, and anti-pattern diagnostics |
 | `--cwd <dir>` | Inspect a target workspace directory instead of the current working directory |
 
 ## Implementation Workflow
 
-1. Inspect LCEL runnable chains, Pydantic structured output bindings, retry/fallback wiring, and `max_concurrency` batch caps before editing. Run `node .agents/skills/langchain/scripts/check-langchain.mjs --json` from the workspace root to inspect active workspace baseline settings in one read-only pass.
+1. **Baseline Workspace Scan**: Run `node .agents/skills/langchain/scripts/check-langchain.mjs --json` from the workspace root first to capture active manifests, target file inventory, and baseline gate status in one read-only pass. Inspect LCEL runnable chains, Pydantic structured output bindings, retry/fallback wiring, and `max_concurrency` batch caps before editing.
 2. Implement composable changes following `references/architecture-rules.md`.
 3. Add or update deterministic tests covering nominal paths, boundary conditions, and failure states.
-4. Verify workspace baseline invariants with `node .agents/skills/langchain/scripts/check-langchain.mjs --strict` and walk through `references/verification-checklist.md` before finalizing.
+4. **Post-Edit Verification**: Run `node .agents/skills/langchain/scripts/check-langchain.mjs --strict` to verify workspace baseline invariants and walk through `references/verification-checklist.md` before finalizing.
 
 ## Additional References
 

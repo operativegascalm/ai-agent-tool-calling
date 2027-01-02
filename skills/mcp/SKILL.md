@@ -123,27 +123,27 @@ export class ManagedMcpSession {
 
 ## MCP Workspace & Architecture Baseline Check (Baseline CLI)
 
-When implementing, refactoring, or auditing MCP modules, use the bundled read-only workspace inspector to inspect `package.json`, `tsconfig.json`, target `*.ts, *.js, *.mjs` files, and MCP architectural gates (`stdioTransportStderrPipeAndAllowlist`, `abortControllerPerCallTimeout`, `maxResultBytesPayloadCeiling`, `noInheritedProcessEnvDumpToMcpChildHygiene`) before modifying files:
+When implementing, refactoring, or auditing MCP modules, run the bundled zero-dependency, read-only workspace inspector (`node:fs`/`node:path` only, no `npm install` required) first to inspect `package.json`, `tsconfig.json`, target `*.ts, *.js, *.mjs` files, and MCP architectural gates (`stdioTransportStderrPipeAndAllowlist`, `abortControllerPerCallTimeout`, `maxResultBytesPayloadCeiling`, `noInheritedProcessEnvDumpToMcpChildHygiene`) in one pass instead of manual file-by-file probing:
 
 ```console
 node .agents/skills/mcp/scripts/check-mcp.mjs --json
 ```
 
-*(If loaded from `.cursor/skills/mcp` or `.claude/skills/mcp`, run the corresponding `scripts/check-mcp.mjs` path from the workspace root.)*
+*(If this skill was loaded from `.cursor/skills/mcp`, `.claude/skills/mcp`, `.windsurf/skills/mcp`, or `skills/mcp`, replace `.agents/skills/mcp` with that skill directory path when running from the workspace root.)*
 
 | Flag | Description |
 | :--- | :--- |
-| `--json` | Emit structured JSON workspace diagnostics (`mcpClientSdkConfigReady`, `targetFilesFound`, `stdioTransportStderrPipeAndAllowlist`, `abortControllerPerCallTimeout`, `maxResultBytesPayloadCeiling`, `noInheritedProcessEnvDumpToMcpChildHygiene`, `strictPassed`, `recommendations`) |
+| `--json` | Emit structured JSON workspace diagnostics with exit code `0` (`mcpClientSdkConfigReady`, `targetFilesFound`, `stdioTransportStderrPipeAndAllowlist`, `abortControllerPerCallTimeout`, `maxResultBytesPayloadCeiling`, `noInheritedProcessEnvDumpToMcpChildHygiene`, `strictPassed`, `recommendations`) |
 | `--strict` | Exit with code 1 if `mcpClientSdkConfigReady`, `targetFilesFound`, `stdioTransportStderrPipeAndAllowlist`, `abortControllerPerCallTimeout`, `maxResultBytesPayloadCeiling`, or `noInheritedProcessEnvDumpToMcpChildHygiene` fail (supported alone or combined with `--json` / `--schema`) |
 | `--schema` | Print resolved MCP manifest inventory, matched files per gate, and anti-pattern diagnostics |
 | `--cwd <dir>` | Inspect a target workspace directory instead of the current working directory |
 
 ## Implementation Workflow
 
-1. Inspect MCP client transport setup, environment allowlists, tool allowlists, and `client.close()` teardown paths before editing. Run `node .agents/skills/mcp/scripts/check-mcp.mjs --json` from the workspace root to inspect active workspace baseline settings in one read-only pass.
+1. **Baseline Workspace Scan**: Run `node .agents/skills/mcp/scripts/check-mcp.mjs --json` from the workspace root first to capture active manifests, target file inventory, and baseline gate status in one read-only pass. Inspect MCP client transport setup, environment allowlists, tool allowlists, and `client.close()` teardown paths before editing.
 2. Implement composable changes following `references/architecture-rules.md`.
 3. Add or update deterministic tests covering nominal paths, boundary conditions, and failure states.
-4. Verify workspace baseline invariants with `node .agents/skills/mcp/scripts/check-mcp.mjs --strict` and walk through `references/verification-checklist.md` before finalizing.
+4. **Post-Edit Verification**: Run `node .agents/skills/mcp/scripts/check-mcp.mjs --strict` to verify workspace baseline invariants and walk through `references/verification-checklist.md` before finalizing.
 
 ## Additional References
 

@@ -196,27 +196,27 @@ def evaluate_suite(
 
 ## LLM Workspace & Architecture Baseline Check (Baseline CLI)
 
-When implementing, refactoring, or auditing LLM modules, use the bundled read-only workspace inspector to inspect `pyproject.toml`, `requirements.txt`, target `*.py` files, and LLM architectural gates (`evalCaseAndReleaseGateThresholds`, `preflightContextBudgetAndJsonGrader`, `latencyPercentilesAndSuiteGate`, `noZeroThresholdPassAllEvalHygiene`) before modifying files:
+When implementing, refactoring, or auditing LLM modules, run the bundled zero-dependency, read-only workspace inspector (`node:fs`/`node:path` only, no `npm install` required) first to inspect `pyproject.toml`, `requirements.txt`, target `*.py` files, and LLM architectural gates (`evalCaseAndReleaseGateThresholds`, `preflightContextBudgetAndJsonGrader`, `latencyPercentilesAndSuiteGate`, `noZeroThresholdPassAllEvalHygiene`) in one pass instead of manual file-by-file probing:
 
 ```console
 node .agents/skills/llm/scripts/check-llm.mjs --json
 ```
 
-*(If loaded from `.cursor/skills/llm` or `.claude/skills/llm`, run the corresponding `scripts/check-llm.mjs` path from the workspace root.)*
+*(If this skill was loaded from `.cursor/skills/llm`, `.claude/skills/llm`, `.windsurf/skills/llm`, or `skills/llm`, replace `.agents/skills/llm` with that skill directory path when running from the workspace root.)*
 
 | Flag | Description |
 | :--- | :--- |
-| `--json` | Emit structured JSON workspace diagnostics (`llmEvalPyprojectReady`, `targetFilesFound`, `evalCaseAndReleaseGateThresholds`, `preflightContextBudgetAndJsonGrader`, `latencyPercentilesAndSuiteGate`, `noZeroThresholdPassAllEvalHygiene`, `strictPassed`, `recommendations`) |
+| `--json` | Emit structured JSON workspace diagnostics with exit code `0` (`llmEvalPyprojectReady`, `targetFilesFound`, `evalCaseAndReleaseGateThresholds`, `preflightContextBudgetAndJsonGrader`, `latencyPercentilesAndSuiteGate`, `noZeroThresholdPassAllEvalHygiene`, `strictPassed`, `recommendations`) |
 | `--strict` | Exit with code 1 if `llmEvalPyprojectReady`, `targetFilesFound`, `evalCaseAndReleaseGateThresholds`, `preflightContextBudgetAndJsonGrader`, `latencyPercentilesAndSuiteGate`, or `noZeroThresholdPassAllEvalHygiene` fail (supported alone or combined with `--json` / `--schema`) |
 | `--schema` | Print resolved LLM manifest inventory, matched files per gate, and anti-pattern diagnostics |
 | `--cwd <dir>` | Inspect a target workspace directory instead of the current working directory |
 
 ## Implementation Workflow
 
-1. Inspect golden eval datasets, deterministic schema/grounding graders, context-budget preflight checks, and CI release thresholds before editing. Run `node .agents/skills/llm/scripts/check-llm.mjs --json` from the workspace root to inspect active workspace baseline settings in one read-only pass.
+1. **Baseline Workspace Scan**: Run `node .agents/skills/llm/scripts/check-llm.mjs --json` from the workspace root first to capture active manifests, target file inventory, and baseline gate status in one read-only pass. Inspect golden eval datasets, deterministic schema/grounding graders, context-budget preflight checks, and CI release thresholds before editing.
 2. Implement composable changes following `references/architecture-rules.md`.
 3. Add or update deterministic tests covering nominal paths, boundary conditions, and failure states.
-4. Verify workspace baseline invariants with `node .agents/skills/llm/scripts/check-llm.mjs --strict` and walk through `references/verification-checklist.md` before finalizing.
+4. **Post-Edit Verification**: Run `node .agents/skills/llm/scripts/check-llm.mjs --strict` to verify workspace baseline invariants and walk through `references/verification-checklist.md` before finalizing.
 
 ## Additional References
 

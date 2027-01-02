@@ -147,27 +147,27 @@ export class OpenAiTriageService {
 
 ## OpenAI Workspace & Architecture Baseline Check (Baseline CLI)
 
-When implementing, refactoring, or auditing OpenAI modules, use the bundled read-only workspace inspector to inspect `package.json`, `tsconfig.json`, target `*.ts, *.js, *.mjs` files, and OpenAI architectural gates (`responsesParseWithZodTextFormat`, `incompleteAndRefusalStateHandling`, `boundedRetriesAndAbortTimeout`, `noBrowserOpenAiFlagHygiene`) before modifying files:
+When implementing, refactoring, or auditing OpenAI modules, run the bundled zero-dependency, read-only workspace inspector (`node:fs`/`node:path` only, no `npm install` required) first to inspect `package.json`, `tsconfig.json`, target `*.ts, *.js, *.mjs` files, and OpenAI architectural gates (`responsesParseWithZodTextFormat`, `incompleteAndRefusalStateHandling`, `boundedRetriesAndAbortTimeout`, `noBrowserOpenAiFlagHygiene`) in one pass instead of manual file-by-file probing:
 
 ```console
 node .agents/skills/openai/scripts/check-openai.mjs --json
 ```
 
-*(If loaded from `.cursor/skills/openai` or `.claude/skills/openai`, run the corresponding `scripts/check-openai.mjs` path from the workspace root.)*
+*(If this skill was loaded from `.cursor/skills/openai`, `.claude/skills/openai`, `.windsurf/skills/openai`, or `skills/openai`, replace `.agents/skills/openai` with that skill directory path when running from the workspace root.)*
 
 | Flag | Description |
 | :--- | :--- |
-| `--json` | Emit structured JSON workspace diagnostics (`openaiResponsesSdkReady`, `targetFilesFound`, `responsesParseWithZodTextFormat`, `incompleteAndRefusalStateHandling`, `boundedRetriesAndAbortTimeout`, `noBrowserOpenAiFlagHygiene`, `strictPassed`, `recommendations`) |
+| `--json` | Emit structured JSON workspace diagnostics with exit code `0` (`openaiResponsesSdkReady`, `targetFilesFound`, `responsesParseWithZodTextFormat`, `incompleteAndRefusalStateHandling`, `boundedRetriesAndAbortTimeout`, `noBrowserOpenAiFlagHygiene`, `strictPassed`, `recommendations`) |
 | `--strict` | Exit with code 1 if `openaiResponsesSdkReady`, `targetFilesFound`, `responsesParseWithZodTextFormat`, `incompleteAndRefusalStateHandling`, `boundedRetriesAndAbortTimeout`, or `noBrowserOpenAiFlagHygiene` fail (supported alone or combined with `--json` / `--schema`) |
 | `--schema` | Print resolved OpenAI manifest inventory, matched files per gate, and anti-pattern diagnostics |
 | `--cwd <dir>` | Inspect a target workspace directory instead of the current working directory |
 
 ## Implementation Workflow
 
-1. Inspect OpenAI SDK initialization, Responses API `zodTextFormat` schemas, `store: false` policy, and refusal/incomplete handling before editing. Run `node .agents/skills/openai/scripts/check-openai.mjs --json` from the workspace root to inspect active workspace baseline settings in one read-only pass.
+1. **Baseline Workspace Scan**: Run `node .agents/skills/openai/scripts/check-openai.mjs --json` from the workspace root first to capture active manifests, target file inventory, and baseline gate status in one read-only pass. Inspect OpenAI SDK initialization, Responses API `zodTextFormat` schemas, `store: false` policy, and refusal/incomplete handling before editing.
 2. Implement composable changes following `references/architecture-rules.md`.
 3. Add or update deterministic tests covering nominal paths, boundary conditions, and failure states.
-4. Verify workspace baseline invariants with `node .agents/skills/openai/scripts/check-openai.mjs --strict` and walk through `references/verification-checklist.md` before finalizing.
+4. **Post-Edit Verification**: Run `node .agents/skills/openai/scripts/check-openai.mjs --strict` to verify workspace baseline invariants and walk through `references/verification-checklist.md` before finalizing.
 
 ## Additional References
 

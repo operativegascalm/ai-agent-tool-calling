@@ -81,27 +81,27 @@ alwaysApply: false
 
 ## Cursor Workspace & Architecture Baseline Check (Baseline CLI)
 
-When implementing, refactoring, or auditing Cursor modules, use the bundled read-only workspace inspector to inspect `.cursor/rules/service-contracts.mdc`, `.cursorignore`, `.cursor/mcp.json`, target `*.mdc` files, and Cursor architectural gates (`validMdcYamlFrontmatter`, `inputBoundaryAndTimeoutRules`, `postEditVerificationCommands`, `noWildcardEverythingAlwaysApplyHygiene`) before modifying files:
+When implementing, refactoring, or auditing Cursor modules, run the bundled zero-dependency, read-only workspace inspector (`node:fs`/`node:path` only, no `npm install` required) first to inspect `.cursor/rules/service-contracts.mdc`, `.cursorignore`, `.cursor/mcp.json`, target `*.mdc` files, and Cursor architectural gates (`validMdcYamlFrontmatter`, `inputBoundaryAndTimeoutRules`, `postEditVerificationCommands`, `noWildcardEverythingAlwaysApplyHygiene`) in one pass instead of manual file-by-file probing:
 
 ```console
 node .agents/skills/cursor/scripts/check-cursor.mjs --json
 ```
 
-*(If loaded from `.cursor/skills/cursor` or `.claude/skills/cursor`, run the corresponding `scripts/check-cursor.mjs` path from the workspace root.)*
+*(If this skill was loaded from `.cursor/skills/cursor`, `.claude/skills/cursor`, `.windsurf/skills/cursor`, or `skills/cursor`, replace `.agents/skills/cursor` with that skill directory path when running from the workspace root.)*
 
 | Flag | Description |
 | :--- | :--- |
-| `--json` | Emit structured JSON workspace diagnostics (`cursorMdcRulesAndIgnoreReady`, `targetFilesFound`, `validMdcYamlFrontmatter`, `inputBoundaryAndTimeoutRules`, `postEditVerificationCommands`, `noWildcardEverythingAlwaysApplyHygiene`, `strictPassed`, `recommendations`) |
+| `--json` | Emit structured JSON workspace diagnostics with exit code `0` (`cursorMdcRulesAndIgnoreReady`, `targetFilesFound`, `validMdcYamlFrontmatter`, `inputBoundaryAndTimeoutRules`, `postEditVerificationCommands`, `noWildcardEverythingAlwaysApplyHygiene`, `strictPassed`, `recommendations`) |
 | `--strict` | Exit with code 1 if `cursorMdcRulesAndIgnoreReady`, `targetFilesFound`, `validMdcYamlFrontmatter`, `inputBoundaryAndTimeoutRules`, `postEditVerificationCommands`, or `noWildcardEverythingAlwaysApplyHygiene` fail (supported alone or combined with `--json` / `--schema`) |
 | `--schema` | Print resolved Cursor manifest inventory, matched files per gate, and anti-pattern diagnostics |
 | `--cwd <dir>` | Inspect a target workspace directory instead of the current working directory |
 
 ## Implementation Workflow
 
-1. Inspect existing `.cursor/rules/*.mdc`, `.cursorignore`, and `.cursor/mcp.json` manifests to map context scope and MCP permissions before editing. Run `node .agents/skills/cursor/scripts/check-cursor.mjs --json` from the workspace root to inspect active workspace baseline settings in one read-only pass.
+1. **Baseline Workspace Scan**: Run `node .agents/skills/cursor/scripts/check-cursor.mjs --json` from the workspace root first to capture active manifests, target file inventory, and baseline gate status in one read-only pass. Inspect existing `.cursor/rules/*.mdc`, `.cursorignore`, and `.cursor/mcp.json` manifests to map context scope and MCP permissions before editing.
 2. Implement composable changes following `references/architecture-rules.md`.
 3. Add or update deterministic tests covering nominal paths, boundary conditions, and failure states.
-4. Verify workspace baseline invariants with `node .agents/skills/cursor/scripts/check-cursor.mjs --strict` and walk through `references/verification-checklist.md` before finalizing.
+4. **Post-Edit Verification**: Run `node .agents/skills/cursor/scripts/check-cursor.mjs --strict` to verify workspace baseline invariants and walk through `references/verification-checklist.md` before finalizing.
 
 ## Additional References
 

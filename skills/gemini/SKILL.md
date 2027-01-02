@@ -160,27 +160,27 @@ export class GeminiTriageClient {
 
 ## Gemini Workspace & Architecture Baseline Check (Baseline CLI)
 
-When implementing, refactoring, or auditing Gemini modules, use the bundled read-only workspace inspector to inspect `package.json`, `tsconfig.json`, target `*.ts, *.js, *.mjs` files, and Gemini architectural gates (`unifiedGoogleGenAiImportAndSchema`, `preflightTokenCountBudget`, `structuredJsonAndAbortSignal`, `noDeprecatedGenerativeAiSdkHygiene`) before modifying files:
+When implementing, refactoring, or auditing Gemini modules, run the bundled zero-dependency, read-only workspace inspector (`node:fs`/`node:path` only, no `npm install` required) first to inspect `package.json`, `tsconfig.json`, target `*.ts, *.js, *.mjs` files, and Gemini architectural gates (`unifiedGoogleGenAiImportAndSchema`, `preflightTokenCountBudget`, `structuredJsonAndAbortSignal`, `noDeprecatedGenerativeAiSdkHygiene`) in one pass instead of manual file-by-file probing:
 
 ```console
 node .agents/skills/gemini/scripts/check-gemini.mjs --json
 ```
 
-*(If loaded from `.cursor/skills/gemini` or `.claude/skills/gemini`, run the corresponding `scripts/check-gemini.mjs` path from the workspace root.)*
+*(If this skill was loaded from `.cursor/skills/gemini`, `.claude/skills/gemini`, `.windsurf/skills/gemini`, or `skills/gemini`, replace `.agents/skills/gemini` with that skill directory path when running from the workspace root.)*
 
 | Flag | Description |
 | :--- | :--- |
-| `--json` | Emit structured JSON workspace diagnostics (`googleGenAiSdkConfigReady`, `targetFilesFound`, `unifiedGoogleGenAiImportAndSchema`, `preflightTokenCountBudget`, `structuredJsonAndAbortSignal`, `noDeprecatedGenerativeAiSdkHygiene`, `strictPassed`, `recommendations`) |
+| `--json` | Emit structured JSON workspace diagnostics with exit code `0` (`googleGenAiSdkConfigReady`, `targetFilesFound`, `unifiedGoogleGenAiImportAndSchema`, `preflightTokenCountBudget`, `structuredJsonAndAbortSignal`, `noDeprecatedGenerativeAiSdkHygiene`, `strictPassed`, `recommendations`) |
 | `--strict` | Exit with code 1 if `googleGenAiSdkConfigReady`, `targetFilesFound`, `unifiedGoogleGenAiImportAndSchema`, `preflightTokenCountBudget`, `structuredJsonAndAbortSignal`, or `noDeprecatedGenerativeAiSdkHygiene` fail (supported alone or combined with `--json` / `--schema`) |
 | `--schema` | Print resolved Gemini manifest inventory, matched files per gate, and anti-pattern diagnostics |
 | `--cwd <dir>` | Inspect a target workspace directory instead of the current working directory |
 
 ## Implementation Workflow
 
-1. Inspect `@google/genai` client initialization, pinned model IDs, `responseSchema` contracts, and tokens/timeout budgets before editing. Run `node .agents/skills/gemini/scripts/check-gemini.mjs --json` from the workspace root to inspect active workspace baseline settings in one read-only pass.
+1. **Baseline Workspace Scan**: Run `node .agents/skills/gemini/scripts/check-gemini.mjs --json` from the workspace root first to capture active manifests, target file inventory, and baseline gate status in one read-only pass. Inspect `@google/genai` client initialization, pinned model IDs, `responseSchema` contracts, and tokens/timeout budgets before editing.
 2. Implement composable changes following `references/architecture-rules.md`.
 3. Add or update deterministic tests covering nominal paths, boundary conditions, and failure states.
-4. Verify workspace baseline invariants with `node .agents/skills/gemini/scripts/check-gemini.mjs --strict` and walk through `references/verification-checklist.md` before finalizing.
+4. **Post-Edit Verification**: Run `node .agents/skills/gemini/scripts/check-gemini.mjs --strict` to verify workspace baseline invariants and walk through `references/verification-checklist.md` before finalizing.
 
 ## Additional References
 
